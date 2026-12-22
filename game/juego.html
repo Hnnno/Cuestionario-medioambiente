@@ -4,47 +4,52 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nivel: Asignación de residuos</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
     <header>
-     <nav>
-        <a href="index.html" id="inicio">Volver a la pantalla de inicio</a>
-    </nav>
-</header>
-    <h1>Vamos a reciclar.
-    </h1>
+        <nav>
+            <a href="index.html" id="inicio">Volver a la pantalla de inicio</a>
+        </nav>
+    </header>
+    <main>
+        <h1>Vamos a reciclar.</h1>
+        <p>Clasificá cada residuo en su contenedor. Podés arrastrarlo con el mouse, o seleccionarlo con clic, toque o teclado (Tab y Enter o Espacio) y después elegir el contenedor. Un acierto suma puntos según el tiempo restante; un error resta 5 puntos y el residuo sigue disponible.</p>
 
-    <p> Ingresar las siguientes casillas en los contenedores correspondientes.</p>
-
-    <div id="basura-container">
-        <div class="item" data-tipo="vidrio" draggable="true">Botella común</div>
-        <div class="item" data-tipo="papel" draggable="true">Diario</div>
-        <div class="item" data-tipo="plastico" draggable="true">Botella de plástico</div>
-        <div class="item" data-tipo="organico" draggable="true">Cáscara de banana</div>
-        <div class="item" data-tipo="plastico" draggable="true">Bolsa</div>
-        <div class="item" data-tipo="papel" draggable="true">Caja de cartón</div>
-        <div class="item" data-tipo="vidrio" draggable="true">Vela de luz</div>
-        <div class="item" data-tipo="organico" draggable="true">Restos de Comida</div>
-    </div>
-
-    <div id="contenedores-container">
-        <div class="contenedor" data-acepta="vidrio">Vidrio </div>
-        <div class="contenedor" data-acepta="plastico">Plástico </div>
-        <div class="contenedor" data-acepta="papel">Papel </div>
-        <div class="contenedor" data-acepta="organico">Orgánico </div>
-    </div>
-
-        <div id="resultado">
-            Puntuación: <span id="puntuacion">0</span>
-            | Tiempo: <span id="temporizador">60</span> 
+        <div id="basura-container">
+            <button type="button" class="item" data-tipo="vidrio" draggable="true" aria-pressed="false">Botella común</button>
+            <button type="button" class="item" data-tipo="papel" draggable="true" aria-pressed="false">Diario</button>
+            <button type="button" class="item" data-tipo="plastico" draggable="true" aria-pressed="false">Botella de plástico</button>
+            <button type="button" class="item" data-tipo="organico" draggable="true" aria-pressed="false">Cáscara de banana</button>
+            <button type="button" class="item" data-tipo="plastico" draggable="true" aria-pressed="false">Bolsa</button>
+            <button type="button" class="item" data-tipo="papel" draggable="true" aria-pressed="false">Caja de cartón</button>
+            <button type="button" class="item" data-tipo="vidrio" draggable="true" aria-pressed="false">Vela de luz</button>
+            <button type="button" class="item" data-tipo="organico" draggable="true" aria-pressed="false">Restos de comida</button>
         </div>
 
-    </div>
-    <br>
+        <div id="contenedores-container">
+            <button type="button" class="contenedor" data-acepta="vidrio">Vidrio</button>
+            <button type="button" class="contenedor" data-acepta="plastico">Plástico</button>
+            <button type="button" class="contenedor" data-acepta="papel">Papel</button>
+            <button type="button" class="contenedor" data-acepta="organico">Orgánico</button>
+        </div>
+
+        <div id="resultado">
+            <div class="info-panel" aria-live="polite">Puntuación: <span id="puntuacion">0</span></div>
+            <div class="info-panel" aria-live="polite">Tiempo: <span id="temporizador">60</span></div>
+        </div>
+
+        <p id="mensaje-estado" class="mensaje-estado" aria-live="polite">Seleccioná un residuo y después el contenedor.</p>
+
+        <button type="button" id="reintentar" class="cta-button">Reintentar</button>
+    </main>
     <footer>
-            <a href="segundonivel.html" class="cta-button"> Pasar al segundo nivel</a>
+        <a href="segundonivel.html" class="cta-button">Pasar al segundo nivel</a>
     </footer>
+    <script src="reglas.js"></script>
+    <script src="almacenamiento.js"></script>
+    <script src="clasificacion.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

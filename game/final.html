@@ -1,37 +1,41 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nivel final: Cuestionario</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nivel final: Cuestionario</title>
+    <link rel="icon" href="data:,">
 <link rel="stylesheet" href="tercer.css">
 </head>
 <body>
-<header> 
-<nav>
-<a href="index.html" id="inicio"> Volver a la página de inicio </a>
-</nav>
-</header>
-<h1> Cuestionario del medio ambiente: Formas de cuidarnos</h1>
-<p>
-Acá presentamos un cuestionario para que sepas cómo reciclar, por si no sabías. No tengas miedo de equivocarte: Acá no podés perder.
-</p>
-<div class="Cuestionario_preguntas">
-    <div id="Cuestionario">
-        <h2 id="pregunta">¿Por qué no se puede reciclar una servilleta sucia?</h2> 
-        <div id="respuestas" class="respuestas">
+    <header>
+        <nav>
+            <a href="index.html" id="inicio">Volver a la página de inicio</a>
+        </nav>
+    </header>
+    <main>
+        <h1>Cuestionario del medio ambiente: formas de cuidarnos</h1>
+        <p>Acá presentamos un cuestionario para que sepas cómo reciclar. No tengas miedo de equivocarte: en este nivel no podés perder.</p>
+        <p class="puntaje-quiz" aria-live="polite">Aciertos: <span id="puntaje-actual">0 de 3</span></p>
+
+        <div class="Cuestionario_preguntas">
+            <div id="Cuestionario">
+                <h2 id="pregunta">¿Por qué no se puede reciclar una servilleta sucia?</h2>
+                <div id="respuestas" class="respuestas"></div>
+                <button type="button" id="enviar">Responder</button>
+            </div>
+
+            <div id="resultado" class="oculto" aria-live="polite">
+                <h2>Retroalimentación</h2>
+                <div id="resultado-texto">Estado de la respuesta</div>
+            </div>
         </div>
-        <button id="enviar">Responder</button>
-    </div>
 
-    <div id="resultado" class="oculto">
-        <h2>Retroalimentación</h2>
-        <p id="resultado-texto"> Estado de la respuesta</p>
-    </div>
-</div>
-
-<script src="app3.js"></script>
-
-<footer>  Este es el nivel final.. Gracias por jugar.. </footer>
+        <button type="button" id="reintentar" class="cta-button">Reintentar cuestionario</button>
+    </main>
+    <footer>Este es el nivel final. Gracias por jugar.</footer>
+    <script src="reglas.js"></script>
+    <script src="almacenamiento.js"></script>
+    <script src="app3.js"></script>
 </body>
 </html>

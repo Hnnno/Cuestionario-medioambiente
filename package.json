@@ -1,0 +1,9 @@
+{
+  "name": "cuestionario-medioambiente",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trash Stage: juego educativo de reciclaje",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
