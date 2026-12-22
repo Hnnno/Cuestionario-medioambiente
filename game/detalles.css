@@ -1,86 +1,113 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: 'Times New Roman', Times, serif;
+    font-family: "Times New Roman", Times, serif;
     text-align: center;
-    background: linear-gradient(to bottom, #EBF5F0, #EBF5);
-    color: #333;
-    padding: 45px;
+    background: linear-gradient(to bottom, #EBF5F0, #EBF5F0);
+    color: #1a1a1a;
+    padding: clamp(16px, 4vw, 45px);
     margin: 0;
     min-height: 100vh;
 }
 
 h1 {
     color: #1a5c9a;
-    margin-bottom: 30px;
-    font-size: 40px;
-    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    letter-spacing: 1px;
 }
 
 h2 {
-    color: #38a798;
-    margin-top: 50px;
+    color: #155e54;
+    margin-top: 40px;
     font-weight: normal;
-    font-size: 40px;
+    font-size: clamp(1.2rem, 3.2vw, 1.8rem);
 }
 
 p {
     max-width: 700px;
-    margin: 10px auto 30px auto;
+    margin: 10px auto 24px auto;
     line-height: 1.6;
     padding: 5px;
-    font-size: 18px;
+    font-size: clamp(1rem, 2.4vw, 1.125rem);
+    color: #1a1a1a;
 }
 
-.main-content {
-    flex-grow: 1;
+.titulo {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    margin-top: clamp(24px, 8vw, 80px);
+}
+
+.inicio-de-juego {
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    padding: 40px 20px;
 }
 
 header {
     width: 100%;
     padding: 10px 0;
-    border-bottom: 1px solid rgba(26, 92, 154, 0.1);
+    border-bottom: 1px solid rgba(26, 92, 154, 0.2);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
 }
 
 nav a {
     color: #1a5c9a;
     text-decoration: none;
-    margin: 0 15px;
+    margin: 0 8px;
     font-weight: bold;
-    transition: color 0.3s;
 }
 
-nav a:hover {
-    color: #38a798;
+nav a:hover,
+nav a:focus-visible {
+    color: #155e54;
 }
 
 .cta-button {
     display: inline-block;
-    padding: 15px 40px;
-    background-color: #38a798;
-    color: white;
+    padding: 15px 28px;
+    background-color: #155e54;
+    color: #ffffff;
     text-decoration: none;
     border-radius: 5px;
-    font-size: 1.2em;
+    font-size: clamp(1rem, 2.4vw, 1.2rem);
     font-weight: bold;
     margin-top: 20px;
-    box-shadow: 0 4px 6px rgba(56, 167, 152, 0.3);
-    transition: background-color 0.3s, transform 0.1s;
+    box-shadow: 0 4px 6px rgba(21, 94, 84, 0.3);
 }
 
 .cta-button:hover {
-    background-color: #2e8b7d;
-    transform: translateY(-2px);
+    background-color: #0f4a42;
+}
+
+.cta-button:focus-visible,
+nav a:focus-visible {
+    outline: 3px solid #1a5c9a;
+    outline-offset: 3px;
 }
 
 footer {
     width: 100%;
     padding: 15px 0;
     margin-top: 30px;
-    font-size: 0.9em;
-    color: #777;
-    border-top: 1px solid rgba(26, 92, 154, 0.05);
+    font-size: 0.95em;
+    color: #3d3d3d;
+    border-top: 1px solid rgba(26, 92, 154, 0.12);
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px;
+    }
 }
