@@ -98,8 +98,13 @@ function cargarPregunta() {
         respuestasDiv.appendChild(botonOpcion);
     });
 
+    prepararBotonEnviar(verificarRespuesta);
+}
+
+function prepararBotonEnviar(handler) {
+    enviarButton.removeEventListener('click', verificarRespuesta);
     enviarButton.removeEventListener('click', cargarSiguienteOChequearFinal);
-    enviarButton.addEventListener('click', verificarRespuesta);
+    enviarButton.addEventListener('click', handler);
 }
 
 function seleccionarRespuesta(elementoSeleccionado, textoOpcion) {
@@ -116,6 +121,8 @@ function seleccionarRespuesta(elementoSeleccionado, textoOpcion) {
 }
 
 function verificarRespuesta() {
+    if (!puedeSeleccionar) return;
+
     if (!seleccionUsuario) {
         limpiarResultado();
         resultadoDiv.classList.remove('oculto');
@@ -167,8 +174,7 @@ function verificarRespuesta() {
         ? 'Ver resultado'
         : 'Siguiente pregunta';
     enviarButton.disabled = false;
-    enviarButton.removeEventListener('click', verificarRespuesta);
-    enviarButton.addEventListener('click', cargarSiguienteOChequearFinal);
+    prepararBotonEnviar(cargarSiguienteOChequearFinal);
 }
 
 function cargarSiguienteOChequearFinal() {
@@ -242,6 +248,7 @@ function reiniciarCuestionario() {
     restaurarPanelResultado();
     resultadoDiv.classList.add('oculto');
     enviarButton.style.display = 'block';
+    prepararBotonEnviar(verificarRespuesta);
     cargarPregunta();
 }
 

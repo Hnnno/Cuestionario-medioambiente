@@ -41,4 +41,12 @@ describe('sintaxis de JavaScript', () => {
         assert.doesNotMatch(app3, /innerHTML/);
         assert.match(app3, /textContent/);
     });
+
+    it('el cuestionario limpia los listeners de Responder antes de volver a registrarlos', () => {
+        const app3 = fs.readFileSync(path.join(raiz, 'game/app3.js'), 'utf8');
+        assert.match(app3, /function prepararBotonEnviar/);
+        assert.match(app3, /removeEventListener\('click', verificarRespuesta\)/);
+        assert.match(app3, /removeEventListener\('click', cargarSiguienteOChequearFinal\)/);
+        assert.match(app3, /prepararBotonEnviar\(verificarRespuesta\)/);
+    });
 });
